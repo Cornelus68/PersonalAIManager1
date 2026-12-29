@@ -1,0 +1,23 @@
+name: Verificare proiect Android
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarcă repository-ul
+        uses: actions/checkout@v4
+
+      - name: Verifică arhivele și fișierele
+        run: |
+          echo "CONTINUT REPOSITORY"
+          ls -la
+          echo "ARHIVE ZIP"
+          for f in *.zip; do
+            if [ -f "$f" ]; then
+              echo "Arhiva: $f"
+              unzip -l "$f"
+            fi
+          done
